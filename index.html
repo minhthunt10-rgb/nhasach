@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><link rel="icon" href="favicon.ico?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nhà sách Grow with English · Chuyên đề ngữ pháp Tiếng Anh 9</title>
-<meta name="description" content="Sách Chuyên đề ngữ pháp Tiếng Anh 9 của Ms. Minh Thư: 12 chuyên đề bám sát SGK, lý thuyết dễ hiểu, luyện tập theo từng mục, bài test 50 câu. Đọc thử miễn phí.">
+<title>Nhà sách Grow with English · Chuyên đề ngữ pháp Tiếng Anh 6–12</title>
+<meta name="description" content="Sách Chuyên đề ngữ pháp Tiếng Anh 6–12 của Ms. Minh Thư: chuyên đề bám sát từng unit SGK, lý thuyết dễ hiểu, luyện tập theo từng mục, bài test 50 câu. Đọc thử miễn phí.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <style>
@@ -76,6 +76,9 @@ section{padding:34px 0 8px}
 .the .anh img{width:66%;aspect-ratio:210/297;object-fit:cover;border-radius:4px 4px 0 0;box-shadow:0 8px 22px rgba(27,55,19,.25)}
 .tem{position:absolute;top:12px;left:12px;background:var(--cam);color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
 .tem.xanh{background:var(--xanh-dam)}
+.the.sap .anh img{filter:grayscale(.55) opacity(.7)}
+.the.sap .nut[disabled]{opacity:.55;cursor:default}
+.ke-ghi{font-size:13px;color:var(--phu);margin:6px 0 0}
 .combo-anh{position:relative;width:78%;height:100%;aspect-ratio:1.05}
 .combo-anh img{position:absolute;width:62%!important;bottom:0}
 .combo-anh img:first-child{left:0;transform:rotate(-6deg)}
@@ -208,23 +211,21 @@ footer p{margin:4px 0}
 </div></header>
 
 <main class="wrap" id="top">
-  <nav class="ke" aria-label="Kệ sách">
-    <a class="on" href="#top">Tiếng Anh 9</a><span>Tiếng Anh 7 · sắp lên kệ</span><span>Tiếng Anh 10 · sắp lên kệ</span><span>Tiếng Anh 11 · sắp lên kệ</span><span>Tiếng Anh 12 · sắp lên kệ</span>
-  </nav>
+  <nav class="ke" aria-label="Kệ sách" id="ke"></nav>
 
   <div class="hero">
     <div>
       <span class="nhan">SÁCH LUYỆN TẬP THEO CHUYÊN ĐỀ</span>
-      <h1>Chuyên đề ngữ pháp <em>Tiếng Anh 9</em></h1>
-      <p class="lead">12 chuyên đề đi theo từng unit trong SGK Tiếng Anh 9. Lý thuyết ngắn, dễ hiểu, rồi luyện ngay từng phần nhỏ, để em nắm chắc ngữ pháp và tự tin bước vào kỳ thi vào lớp 10.</p>
+      <h1>Chuyên đề ngữ pháp <em id="heroTen">Tiếng Anh 9</em></h1>
+      <p class="lead" id="heroLead"></p>
       <ul class="dau">
-        <li>Bám sát chương trình SGK Tiếng Anh 9, dùng từ vựng của từng unit</li>
+        <li id="heroDau1"></li>
         <li>Mỗi mục lý thuyết có 20 câu luyện tập, cuối chương có bài test 50 câu</li>
         <li>Bản giáo viên có đáp án và dịch nghĩa từng câu</li>
       </ul>
-      <div class="nuts"><a class="nut chinh" href="#sach">Xem sách và giá</a><button class="nut phu" data-docthu="1">Đọc thử Tập 1</button></div>
+      <div class="nuts"><a class="nut chinh" href="#sach">Xem sách và giá</a><span id="heroDoc"></span></div>
     </div>
-    <div class="chong"><img src="anh/bia-9-1.jpg" alt="Bìa Chuyên đề ngữ pháp Tiếng Anh 9 Tập 1"><img src="anh/bia-9-2.jpg" alt="Bìa Chuyên đề ngữ pháp Tiếng Anh 9 Tập 2"></div>
+    <div class="chong" id="heroBia"></div>
   </div>
 
   <div class="uudai" id="uudai"></div>
@@ -235,6 +236,7 @@ footer p{margin:4px 0}
       <div class="ban" role="group" aria-label="Chọn bản"><button data-ban="hs" class="on">Bản Học sinh</button><button data-ban="gv">Bản Giáo viên (có đáp án)</button></div>
     </div>
     <div class="luoi" id="luoiSach"></div>
+    <p class="ke-ghi" id="keGhi"></p>
   </section>
 
   <section id="le">
@@ -259,7 +261,7 @@ footer p{margin:4px 0}
     <div class="tieude"><div><h2>Câu hỏi thường gặp</h2></div></div>
     <details><summary>Em nhận sách bằng cách nào?</summary><p>Sau khi cô xác nhận chuyển khoản, sách được gửi dạng file PDF qua email hoặc Zalo của em. Em mở được trên điện thoại, máy tính bảng, máy tính, hoặc in ra để làm.</p></details>
     <details><summary>Bản Học sinh và bản Giáo viên khác nhau thế nào?</summary><p>Bản Học sinh để trống chỗ làm bài. Bản Giáo viên có đáp án màu đỏ và dịch nghĩa từng câu, dành cho thầy cô, gia sư hoặc phụ huynh muốn kèm con.</p></details>
-    <details><summary>Sách có theo đúng chương trình trên lớp không?</summary><p>Có. Mỗi chuyên đề ứng với một unit trong SGK Tiếng Anh 9: Tập 1 gồm Unit 1 đến 6, Tập 2 gồm Unit 7 đến 12.</p></details>
+    <details><summary>Sách có theo đúng chương trình trên lớp không?</summary><p id="hoiUnit"></p></details>
     <details><summary>Nếu file bị lỗi hoặc gửi nhầm thì sao?</summary><p>Em nhắn Zalo cho cô trong vòng 7 ngày, cô gửi lại file đúng hoặc hoàn tiền nếu không khắc phục được.</p></details>
   </section>
 </main>
@@ -293,106 +295,203 @@ footer p{margin:4px 0}
 var ZALO = '0966101957';
 // Ô "Nhập mã tài liệu": mở kho xem online đúng tài liệu có mã đó trong tên file (chỉ xem, không tải).
 var KHO_XEM = 'https://tailieu.msminhthu.com/';
-// Giá gợi ý, cô sửa ở đây. le = 1 chuyên đề, ba = 3 chuyên đề bất kỳ, tap = trọn 1 tập (6 chuyên đề), nam = cả năm (12 chuyên đề)
+// Giá cô đã chốt. le = 1 chuyên đề, ba = 3 chuyên đề bất kỳ cùng khối, tap = trọn 1 tập, nam = trọn bộ cả năm của một khối
 var GIA = { hs: { le: 25000, ba: 59000, tap: 89000, nam: 159000 }, gv: { le: 39000, ba: 99000, tap: 149000, nam: 249000 } };
-var CD = [
-  ['Question Words before To-infinitives and Phrasal Verbs', 'Local Community'],
-  ['Double Comparatives and Phrasal Verbs', 'City Life'],
-  ['Modal Verbs in First Conditional Sentences', 'Healthy Living for Teens'],
-  ['Past Continuous and Wish + Past Simple', 'Remembering the Past'],
-  ['Present Perfect', 'Our Experiences'],
-  ['Verbs + To-infinitive and V-ing', 'Vietnamese Lifestyle: Then and Now'],
-  ['Reported Speech: Yes/No Questions', 'Natural Wonders of the World'],
-  ['Relative Pronouns', 'Tourism'],
-  ['Defining Relative Clauses', 'World Englishes'],
-  ['Non-defining Relative Clauses', 'Planet Earth'],
-  ['Suggest, Advise, Recommend', 'Electronic Devices'],
-  ['Adverbial Clauses of Reason, Concession and Result', 'Career Choices']
-];
-var TRANG = { 1: 99, 2: 95 };   // số trang bản HS
-var DOC_THU = { 1: 8, 2: 8 };     // số ảnh đọc thử mỗi tập
+
+// ---------- Kệ sách từng khối ----------
+// cd: [tên chuyên đề, tên unit] theo số chuyên đề (bỏ trống = chưa có).
+// tap: mỗi tập gồm các chuyên đề nào, trang = số trang bản HS, doc = số ảnh đọc thử (0 = chưa có sách ghép, hiện "Sắp có").
+var KHOI = {
+  6: { muc: 'học vững ngữ pháp ngay từ năm đầu cấp 2',
+    cd: [null, null, null,
+      ['Comparative Adjectives', 'My Neighbourhood'],
+      ['Countable and Uncountable Nouns, Must and Mustn\'t', 'Natural Wonders of Viet Nam'],
+      ['Should, Shouldn\'t and Some, Any', 'Our Tet Holiday'],
+      ['Wh-questions and Conjunctions', 'Television'],
+      ['Past Simple and Imperatives', 'Sports and Games'],
+      ['Possessive Adjectives and Possessive Pronouns', 'Cities of the World'],
+      ['Future Simple and Might', 'Our Houses in the Future'],
+      ['Articles and the First Conditional', 'Our Greener World'],
+      ['Superlative Adjectives', 'Robots']],
+    tap: [{ cds: [1, 2, 3, 4, 5, 6], trang: 0, doc: 0 }, { cds: [7, 8, 9, 10, 11, 12], trang: 0, doc: 0 }],
+    ghi: 'Lớp 6 đang bán lẻ từng chuyên đề 4–12. Sách Tập 1, Tập 2 đang hoàn thiện.' },
+  7: { muc: 'nắm chắc các thì và mẫu câu cơ bản của lớp 7',
+    cd: [['Present Simple', 'Hobbies'], ['Simple Sentences', 'Healthy Living'], ['Past Simple', 'Community Service'],
+      ['Comparisons', 'Music and Arts'], ['Quantifiers', 'Food and Drink'], ['Prepositions of Time and Place', 'A Visit to a School'],
+      ['It and Should', 'Traffic'], ['Although and However', 'Films'], ['Yes/No Questions', 'Festivals around the World'],
+      ['Present Continuous', 'Energy Sources'], ['Future Simple and Possessive Pronouns', 'Travelling in the Future'], ['Articles', 'English-speaking Countries']],
+    tap: [{ cds: [1, 2, 3, 4, 5, 6], trang: 98, doc: 8 }, { cds: [7, 8, 9, 10, 11, 12], trang: 98, doc: 8 }] },
+  8: { muc: 'chuẩn bị nền ngữ pháp vững chắc trước năm lớp 9',
+    cd: [['Verbs of Liking and Disliking', 'Leisure Time'], ['Comparative Forms of Adverbs', 'Life in the Countryside'], ['Simple and Compound Sentences', 'Teenagers'],
+      ['Questions and Countable / Uncountable Nouns', 'Ethnic Groups of Viet Nam'], ['Zero Article', 'Our Customs and Traditions'], ['Future Simple and First Conditional', 'Lifestyles'],
+      ['Adverb Clauses of Time', 'Environmental Protection'], ['Adverbs of Frequency and Present Simple for Future', 'Shopping'], ['Past Continuous', 'Natural Disasters'],
+      ['Prepositions and Possessive Pronouns', 'Communication in the Future'], ['Reported Speech: Statements', 'Science and Technology'], ['Reported Speech: Questions', 'Life on Other Planets']],
+    tap: [{ cds: [1, 2, 3, 4, 5, 6], trang: 90, doc: 8 }, { cds: [7, 8, 9, 10, 11, 12], trang: 92, doc: 8 }] },
+  9: { muc: 'tự tin bước vào kỳ thi vào lớp 10',
+    cd: [['Question Words before To-infinitives and Phrasal Verbs', 'Local Community'], ['Double Comparatives and Phrasal Verbs', 'City Life'],
+      ['Modal Verbs in First Conditional Sentences', 'Healthy Living for Teens'], ['Past Continuous and Wish + Past Simple', 'Remembering the Past'],
+      ['Present Perfect', 'Our Experiences'], ['Verbs + To-infinitive and V-ing', 'Vietnamese Lifestyle: Then and Now'],
+      ['Reported Speech: Yes/No Questions', 'Natural Wonders of the World'], ['Relative Pronouns', 'Tourism'], ['Defining Relative Clauses', 'World Englishes'],
+      ['Non-defining Relative Clauses', 'Planet Earth'], ['Suggest, Advise, Recommend', 'Electronic Devices'], ['Adverbial Clauses of Reason, Concession and Result', 'Career Choices']],
+    tap: [{ cds: [1, 2, 3, 4, 5, 6], trang: 99, doc: 8 }, { cds: [7, 8, 9, 10, 11, 12], trang: 95, doc: 8 }] },
+  10: { muc: 'xây nền ngữ pháp THPT cho kỳ thi tốt nghiệp',
+    cd: [['Present Simple and Present Continuous', 'Family Life'], ['Will, Be Going To and the Passive Voice', 'Humans and the Environment'],
+      ['Compound Sentences, To-infinitives and Bare Infinitives', 'Music'], ['Past Simple and Past Continuous with When and While', 'For a Better Community'],
+      ['Present Perfect, Gerunds and To-infinitives', 'Inventions'], ['The Passive Voice with Modals', 'Gender Equality'],
+      ['Comparative and Superlative Adjectives', 'Viet Nam and International Organisations'], ['Relative Clauses', 'New Ways to Learn'],
+      ['Reported Speech', 'Protecting the Environment'], ['Conditional Sentences Type 1 and Type 2', 'Ecotourism']],
+    tap: [{ cds: [1, 2, 3, 4, 5], trang: 78, doc: 8 }, { cds: [6, 7, 8, 9, 10], trang: 77, doc: 8 }] },
+  11: { muc: 'luyện chắc các cấu trúc hay gặp trong đề thi tốt nghiệp',
+    cd: [['Past Simple vs Present Perfect', 'A Long and Healthy Life'], ['Modal Verbs: Must, Have to, Should', 'The Generation Gap'],
+      ['Stative Verbs and Linking Verbs', 'Cities of the Future'], ['Gerunds as Subjects and Objects', 'ASEAN and Viet Nam'],
+      ['Present and Past Participle Clauses', 'Global Warming'], ['To-infinitive Clauses', 'Preserving Our Heritage'],
+      ['Perfect Gerunds and Perfect Participle Clauses', 'Education Options for School-leavers'], ['Cleft Sentences', 'Becoming Independent'],
+      ['Linking Words and Phrases', 'Social Issues'], null],
+    tap: [{ cds: [1, 2, 3, 4, 5], trang: 79, doc: 8 }, { cds: [6, 7, 8, 9, 10], trang: 0, doc: 0 }],
+    ghi: 'Chuyên đề 10 và sách Tập 2 lớp 11 đang hoàn thiện.' },
+  12: { muc: 'ôn chắc ngữ pháp cho kỳ thi tốt nghiệp THPT',
+    cd: [['Past Simple vs Past Continuous', 'Life Stories We Admire'], ['Articles', 'A Multicultural World'],
+      ['Verbs with Prepositions and Relative Clauses', 'Green Living'], ['Present Perfect and Double Comparatives', 'Urbanisation'],
+      ['Simple, Compound and Complex Sentences', 'The World of Work'], ['Causatives', 'Artificial Intelligence'],
+      ['Clauses of Manner and Result', 'The World of Mass Media'], ['Clauses of Condition and Comparison', 'Wildlife Conservation'],
+      ['Three-part Phrasal Verbs', 'Career Paths'], ['Reported Speech with Reporting Verbs', 'Lifelong Learning']],
+    tap: [{ cds: [1, 2, 3, 4, 5], trang: 90, doc: 8 }, { cds: [6, 7, 8, 9, 10], trang: 88, doc: 8 }] }
+};
+var DS_KHOI = [6, 7, 8, 9, 10, 11, 12];
 
 var ban = 'hs';
-var gio = { hs: [], gv: [] };   // danh sách số chuyên đề (1–12) đã chọn theo từng bản
-try { var luu = JSON.parse(localStorage.getItem('gwe-nhasach-gio') || 'null'); if (luu && luu.hs && luu.gv) gio = luu; } catch (e) {}
+var khoi = 9;
+var m = /lop(\d+)/.exec(location.hash); if (m && KHOI[m[1]]) khoi = +m[1];
+// Giỏ: mã "khối-chuyên đề", ví dụ "9-3"
+var gio = { hs: [], gv: [] };
+try {
+  var luu = JSON.parse(localStorage.getItem('gwe-nhasach-gio') || 'null');
+  if (luu && luu.hs && luu.gv) ['hs', 'gv'].forEach(function (b) { gio[b] = luu[b].map(function (x) { return typeof x === 'number' ? '9-' + x : x; }); });
+} catch (e) {}
 
 function tien(n) { return n.toLocaleString('vi-VN') + 'đ'; }
 function tenBan(b) { return b === 'gv' ? 'Bản Giáo viên' : 'Bản Học sinh'; }
-function cdCuaTap(t) { var a = []; for (var i = (t - 1) * 6 + 1; i <= t * 6; i++) a.push(i); return a; }
 function luuGio() { try { localStorage.setItem('gwe-nhasach-gio', JSON.stringify(gio)); } catch (e) {} }
+function ma(k, c) { return k + '-' + c; }
+function tach(x) { var p = x.split('-'); return { k: +p[0], c: +p[1] }; }
+function coCd(k, c) { return !!KHOI[k].cd[c - 1]; }
+function dsCoSan(k) { var a = []; KHOI[k].cd.forEach(function (x, i) { if (x) a.push(i + 1); }); return a; }
+function tapCoSan(k, t) { return KHOI[k].tap[t - 1].doc > 0; }
+function soTapCua(k, c) { return KHOI[k].tap[0].cds.indexOf(c) >= 0 ? 1 : 2; }
+function caNamCoSan(k) { return tapCoSan(k, 1) && tapCoSan(k, 2); }
+function soCdNam(k) { return KHOI[k].tap[0].cds.length + KHOI[k].tap[1].cds.length; }
+function cdTrongGio(b, k) { return gio[b].map(tach).filter(function (x) { return x.k === k; }).map(function (x) { return x.c; }).sort(function (x, y) { return x - y; }); }
+function khoiTrongGio(b) { var s = []; gio[b].forEach(function (x) { var k = tach(x).k; if (s.indexOf(k) < 0) s.push(k); }); return s.sort(function (x, y) { return x - y; }); }
 
-// Tính giá rẻ nhất cho một bản: thử mua trọn từng tập hoặc không, phần lẻ còn lại gộp 3 chuyên đề một gói.
-function tinh(b) {
-  var g = GIA[b], chon = gio[b].slice().sort(function (x, y) { return x - y; }), n = chon.length;
+// Giá rẻ nhất cho các chuyên đề của một khối: thử mua trọn từng tập (nếu sách tập đó đã có) hoặc không, phần lẻ gộp 3 chuyên đề một gói.
+function tinhKhoi(b, k) {
+  var g = GIA[b], chon = cdTrongGio(b, k), n = chon.length, K = KHOI[k];
   if (!n) return { tien: 0, goc: 0, goi: [] };
-  var goc = n * g.le, tot = null;
-  if (n === 12) tot = { tien: g.nam, goi: ['Trọn bộ cả năm (12 chuyên đề)'] };
+  var tot = null;
   [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(function (lc) {
     var con = chon.slice(), t = 0, goi = [];
-    for (var k = 0; k < 2; k++) if (lc[k]) {
-      t += g.tap; goi.push('Trọn Tập ' + (k + 1));
-      con = con.filter(function (c) { return cdCuaTap(k + 1).indexOf(c) < 0; });
+    for (var i = 0; i < 2; i++) if (lc[i]) {
+      if (!tapCoSan(k, i + 1)) return;
+      t += g.tap; goi.push('Trọn Tập ' + (i + 1));
+      con = con.filter(function (c) { return K.tap[i].cds.indexOf(c) < 0; });
     }
     var bo = Math.floor(con.length / 3), le = con.length % 3;
     t += bo * g.ba + le * g.le;
     if (bo) goi.push(bo + ' gói 3 chuyên đề');
     if (le) goi.push(le + ' chuyên đề lẻ');
-    if (lc[0] && lc[1]) { t = Math.min(t, g.nam); goi = ['Trọn bộ cả năm (12 chuyên đề)']; }
+    if (lc[0] && lc[1] && g.nam < t) { t = g.nam; goi = ['Trọn bộ cả năm']; }
     if (!tot || t < tot.tien) tot = { tien: t, goi: goi };
   });
-  tot.goc = goc;
+  if (caNamCoSan(k) && g.nam < tot.tien) tot = { tien: g.nam, goi: ['Trọn bộ cả năm'] };
+  tot.goc = n * g.le;
   return tot;
 }
+function tinh(b) {
+  var r = { tien: 0, goc: 0 };
+  khoiTrongGio(b).forEach(function (k) { var x = tinhKhoi(b, k); r.tien += x.tien; r.goc += x.goc; });
+  return r;
+}
 
-function themCd(b, ds) { ds.forEach(function (c) { if (gio[b].indexOf(c) < 0) gio[b].push(c); }); luuGio(); veTatCa(); }
-function boCd(b, c) { gio[b] = gio[b].filter(function (x) { return x !== c; }); luuGio(); veTatCa(); }
-function coDu(b, ds) { return ds.every(function (c) { return gio[b].indexOf(c) >= 0; }); }
+function themCd(b, k, ds) { ds.forEach(function (c) { var x = ma(k, c); if (coCd(k, c) && gio[b].indexOf(x) < 0) gio[b].push(x); }); luuGio(); veTatCa(); }
+function boMa(b, x) { gio[b] = gio[b].filter(function (y) { return y !== x; }); luuGio(); veTatCa(); }
+function coDu(b, k, ds) { return ds.every(function (c) { return gio[b].indexOf(ma(k, c)) >= 0; }); }
+
+function veKe() {
+  document.getElementById('ke').innerHTML = DS_KHOI.map(function (k) {
+    return '<a href="#lop' + k + '"' + (k === khoi ? ' class="on"' : '') + ' data-khoi="' + k + '">Tiếng Anh ' + k + '</a>';
+  }).join('');
+}
+
+function veHero() {
+  var K = KHOI[khoi], so = dsCoSan(khoi).length, t1 = K.tap[0].cds, t2 = K.tap[1].cds;
+  document.getElementById('heroTen').textContent = 'Tiếng Anh ' + khoi;
+  document.getElementById('heroLead').textContent = so + ' chuyên đề đi theo từng unit trong SGK Tiếng Anh ' + khoi +
+    '. Lý thuyết ngắn, dễ hiểu, rồi luyện ngay từng phần nhỏ, để em ' + K.muc + '.';
+  document.getElementById('heroDau1').textContent = 'Bám sát chương trình SGK Tiếng Anh ' + khoi + ', dùng từ vựng của từng unit';
+  var docT = tapCoSan(khoi, 1) ? 1 : (tapCoSan(khoi, 2) ? 2 : 0);
+  document.getElementById('heroDoc').innerHTML = docT ? '<button class="nut phu" data-docthu="' + docT + '">Đọc thử Tập ' + docT + '</button>' : '';
+  document.getElementById('heroBia').innerHTML = '<img src="anh/bia-' + khoi + '-1.jpg" alt="Bìa Chuyên đề ngữ pháp Tiếng Anh ' + khoi + ' Tập 1"><img src="anh/bia-' + khoi + '-2.jpg" alt="Bìa Chuyên đề ngữ pháp Tiếng Anh ' + khoi + ' Tập 2">';
+  document.getElementById('hoiUnit').textContent = 'Có. Mỗi chuyên đề ứng với một unit trong SGK Tiếng Anh ' + khoi + ': Tập 1 gồm Unit ' + t1[0] + ' đến ' + t1[t1.length - 1] +
+    ', Tập 2 gồm Unit ' + t2[0] + ' đến ' + t2[t2.length - 1] + '.';
+  document.title = 'Nhà sách Grow with English · Chuyên đề ngữ pháp Tiếng Anh ' + khoi;
+}
 
 function veUuDai() {
-  var g = GIA[ban];
+  var g = GIA[ban], n = KHOI[khoi].tap[0].cds.length;
   document.getElementById('uudai').innerHTML =
     '<div class="ud"><b>' + tien(g.le) + '</b><span>1 chuyên đề</span></div>' +
     '<div class="ud"><b>' + tien(g.ba) + '</b><span>3 chuyên đề bất kỳ</span></div>' +
-    '<div class="ud"><b>' + tien(g.tap) + '</b><span>Trọn 1 tập (6 chuyên đề)</span></div>' +
+    '<div class="ud"><b>' + tien(g.tap) + '</b><span>Trọn 1 tập (' + n + ' chuyên đề)</span></div>' +
     '<div class="ud noi"><b>' + tien(g.nam) + '</b><span>Trọn bộ cả năm, tiết kiệm nhất</span></div>';
 }
 
 function veSach() {
-  var g = GIA[ban], le6 = 6 * g.le, le12 = 12 * g.le;
-  function the(id, anh, tem, ten, mo, ds, gia, goc, cds, docthu) {
-    var du = coDu(ban, cds);
-    return '<article class="the"><div class="anh">' + (tem ? '<span class="tem' + (id === 'nam' ? ' xanh' : '') + '">' + tem + '</span>' : '') + anh + '</div>' +
+  var g = GIA[ban], K = KHOI[khoi], k = khoi, html = '';
+  function the(id, anh, tem, ten, mo, ds, gia, cds, docthu, sap) {
+    var goc = cds.length * g.le, du = !sap && coDu(ban, k, cds);
+    var nut = sap ? '<button class="nut chinh" disabled>Sắp có</button>' :
+      '<button class="nut chinh' + (du ? ' da' : '') + '" data-them="' + cds.join(',') + '">' + (du ? '✓ Đã trong giỏ' : 'Bỏ vào giỏ') + '</button>';
+    return '<article class="the' + (sap ? ' sap' : '') + '"><div class="anh">' + (tem ? '<span class="tem' + (id === 'nam' ? ' xanh' : '') + '">' + tem + '</span>' : '') + anh + '</div>' +
       '<div class="noi-dung"><h3>' + ten + '</h3><div class="mo">' + mo + '</div><ul>' + ds + '</ul>' +
-      '<div class="gia"><b>' + tien(gia) + '</b><s>' + tien(goc) + '</s><span class="giam">−' + Math.round((1 - gia / goc) * 100) + '%</span></div>' +
-      '<div class="hang">' + (docthu ? '<button class="nut phu" data-docthu="' + docthu + '">Đọc thử</button>' : '<a class="nut phu" href="#le">Xem từng CĐ</a>') +
-      '<button class="nut chinh' + (du ? ' da' : '') + '" data-them="' + cds.join(',') + '">' + (du ? '✓ Đã trong giỏ' : 'Bỏ vào giỏ') + '</button></div></div></article>';
+      (sap ? '<div class="gia"><b>' + tien(gia) + '</b></div>' : '<div class="gia"><b>' + tien(gia) + '</b><s>' + tien(goc) + '</s><span class="giam">−' + Math.round((1 - gia / goc) * 100) + '%</span></div>') +
+      '<div class="hang">' + (docthu ? '<button class="nut phu" data-docthu="' + docthu + '">Đọc thử</button>' : '<a class="nut phu" href="#le">Xem từng CĐ</a>') + nut + '</div></div></article>';
   }
-  function dsCd(t) { return cdCuaTap(t).map(function (c) { return '<li>CĐ' + c + ' · ' + CD[c - 1][0] + '</li>'; }).slice(0, 3).join('') + '<li>… và 3 chuyên đề nữa</li>'; }
-  document.getElementById('luoiSach').innerHTML =
-    the('t1', '<img src="anh/bia-9-1.jpg" alt="Bìa Tập 1">', 'Học kỳ 1', 'Tiếng Anh 9 · Tập 1', 'Unit 1–6 · ' + TRANG[1] + ' trang · ' + tenBan(ban), dsCd(1), g.tap, le6, cdCuaTap(1), 1) +
-    the('t2', '<img src="anh/bia-9-2.jpg" alt="Bìa Tập 2">', 'Học kỳ 2', 'Tiếng Anh 9 · Tập 2', 'Unit 7–12 · ' + TRANG[2] + ' trang · ' + tenBan(ban), dsCd(2), g.tap, le6, cdCuaTap(2), 2) +
-    the('nam', '<div class="combo-anh"><img src="anh/bia-9-1.jpg" alt=""><img src="anh/bia-9-2.jpg" alt=""></div>', 'Tiết kiệm nhất', 'Trọn bộ cả năm', 'Tập 1 + Tập 2 · 12 chuyên đề · ' + tenBan(ban), '<li>Ôn trọn chương trình lớp 9</li><li>Hợp để ôn thi vào lớp 10</li><li>Rẻ hơn mua 2 tập riêng</li>', g.nam, le12, cdCuaTap(1).concat(cdCuaTap(2)), 0);
+  function dsCd(cds) {
+    var co = cds.filter(function (c) { return coCd(k, c); });
+    return co.slice(0, 3).map(function (c) { return '<li>CĐ' + c + ' · ' + K.cd[c - 1][0] + '</li>'; }).join('') + (cds.length > 3 ? '<li>… và ' + (cds.length - 3) + ' chuyên đề nữa</li>' : '');
+  }
+  [0, 1].forEach(function (i) {
+    var T = K.tap[i], sap = !tapCoSan(k, i + 1);
+    html += the('t' + (i + 1), '<img src="anh/bia-' + k + '-' + (i + 1) + '.jpg" alt="Bìa Tập ' + (i + 1) + '">', 'Học kỳ ' + (i + 1), 'Tiếng Anh ' + k + ' · Tập ' + (i + 1),
+      'Unit ' + T.cds[0] + '–' + T.cds[T.cds.length - 1] + ' · ' + (sap ? 'đang hoàn thiện' : T.trang + ' trang · ' + tenBan(ban)), dsCd(T.cds), g.tap, T.cds, sap ? 0 : i + 1, sap);
+  });
+  var tatCa = K.tap[0].cds.concat(K.tap[1].cds);
+  html += the('nam', '<div class="combo-anh"><img src="anh/bia-' + k + '-1.jpg" alt=""><img src="anh/bia-' + k + '-2.jpg" alt=""></div>', 'Tiết kiệm nhất', 'Trọn bộ cả năm',
+    'Tập 1 + Tập 2 · ' + tatCa.length + ' chuyên đề · ' + tenBan(ban), '<li>Ôn trọn chương trình lớp ' + k + '</li><li>Rẻ hơn mua 2 tập riêng</li>', g.nam, tatCa, 0, !caNamCoSan(k));
+  document.getElementById('luoiSach').innerHTML = html;
+  document.getElementById('keGhi').textContent = K.ghi || '';
 }
 
 function veCd() {
-  var g = GIA[ban];
-  document.getElementById('luoiCd').innerHTML = CD.map(function (x, i) {
-    var c = i + 1, co = gio[ban].indexOf(c) >= 0, t2 = c > 6;
+  var g = GIA[ban], K = KHOI[khoi];
+  document.getElementById('luoiCd').innerHTML = dsCoSan(khoi).map(function (c) {
+    var x = K.cd[c - 1], co = gio[ban].indexOf(ma(khoi, c)) >= 0, t2 = soTapCua(khoi, c) === 2;
     return '<article class="cd"><div class="bia' + (t2 ? ' t2' : '') + '"><span class="so">' + c + '</span><small>CHUYÊN ĐỀ ' + c + '</small><b>' + x[0] + '</b></div>' +
-      '<div class="duoi"><span>Tiếng Anh 9 · Unit ' + c + ': ' + x[1] + '</span><div class="gl"><b>' + tien(g.le) + '</b>' +
-      '<button class="them' + (co ? ' da' : '') + '" data-' + (co ? 'bo' : 'them') + '="' + c + '">' + (co ? '✓ Đã chọn' : '+ Chọn') + '</button></div></div></article>';
+      '<div class="duoi"><span>Tiếng Anh ' + khoi + ' · Unit ' + c + ': ' + x[1] + '</span><div class="gl"><b>' + tien(g.le) + '</b>' +
+      '<button class="them' + (co ? ' da' : '') + '" data-' + (co ? 'bo' : 'them') + '="' + (co ? ma(khoi, c) : c) + '">' + (co ? '✓ Đã chọn' : '+ Chọn') + '</button></div></div></article>';
   }).join('');
 }
 
 function veGio() {
   var tong = 0, goc = 0, so = 0, html = '';
   ['hs', 'gv'].forEach(function (b) {
-    if (!gio[b].length) return;
-    var r = tinh(b); tong += r.tien; goc += r.goc; so += gio[b].length;
-    html += '<div class="goi-ap"><b>' + tenBan(b) + ': ' + tien(r.tien) + '</b>Đã áp dụng: ' + r.goi.join(' + ') + '</div>';
-    var nhac = goiYThem(b); if (nhac) html += '<div class="nhac">' + nhac + '</div>';
-    gio[b].slice().sort(function (x, y) { return x - y; }).forEach(function (c) {
-      html += '<div class="mon"><span class="chip' + (c > 6 ? ' t2' : '') + '">CĐ' + c + '</span><div>' + CD[c - 1][0] + '<br><small>Unit ' + c + ' · ' + tenBan(b) + '</small></div><button class="xoa" data-bo-ban="' + b + '" data-bo="' + c + '">Bỏ</button></div>';
+    khoiTrongGio(b).forEach(function (k) {
+      var r = tinhKhoi(b, k), ds = cdTrongGio(b, k); tong += r.tien; goc += r.goc; so += ds.length;
+      html += '<div class="goi-ap"><b>Tiếng Anh ' + k + ' · ' + tenBan(b) + ': ' + tien(r.tien) + '</b>Đã áp dụng: ' + r.goi.join(' + ') + '</div>';
+      var nhac = goiYThem(b, k); if (nhac) html += '<div class="nhac">' + nhac + '</div>';
+      ds.forEach(function (c) {
+        html += '<div class="mon"><span class="chip' + (soTapCua(k, c) === 2 ? ' t2' : '') + '">CĐ' + c + '</span><div>' + KHOI[k].cd[c - 1][0] + '<br><small>Tiếng Anh ' + k + ' · Unit ' + c + ' · ' + tenBan(b) + '</small></div><button class="xoa" data-bo-ban="' + b + '" data-bo="' + ma(k, c) + '">Bỏ</button></div>';
+      });
     });
   });
   document.getElementById('dsGio').innerHTML = html || '<div class="trong-gio">Giỏ sách đang trống.<br>Em chọn một tập hoặc vài chuyên đề nhé!</div>';
@@ -407,39 +506,44 @@ function veGio() {
   document.getElementById('thanh').classList.toggle('hien', so > 0 && !document.getElementById('ngan').classList.contains('mo'));
 }
 
-// Gợi ý chọn thêm khi sắp đủ gói tiếp theo
-function goiYThem(b) {
-  var g = GIA[b], n = gio[b].length;
-  if (n === 12) return '';
-  if (tinh(b).tien >= g.nam) return 'Giá đã bằng trọn bộ cả năm: thêm ' + (12 - n) + ' chuyên đề còn lại không tốn thêm đồng nào.';
+// Gợi ý chọn thêm khi sắp đủ gói tiếp theo (trong một khối)
+function goiYThem(b, k) {
+  var g = GIA[b], K = KHOI[k], chon = cdTrongGio(b, k), n = chon.length, toiDa = dsCoSan(k).length;
+  if (n >= toiDa) return '';
+  if (caNamCoSan(k) && tinhKhoi(b, k).tien >= g.nam) return 'Giá đã bằng trọn bộ cả năm: thêm ' + (soCdNam(k) - n) + ' chuyên đề còn lại không tốn thêm đồng nào.';
   for (var t = 1; t <= 2; t++) {
-    var co = cdCuaTap(t).filter(function (c) { return gio[b].indexOf(c) >= 0; }).length;
-    if (co >= 4 && co < 6) return 'Thêm ' + (6 - co) + ' chuyên đề nữa là đủ trọn Tập ' + t + ' chỉ ' + tien(g.tap) + '.';
+    if (!tapCoSan(k, t)) continue;
+    var cds = K.tap[t - 1].cds, co = cds.filter(function (c) { return chon.indexOf(c) >= 0; }).length;
+    if (co >= cds.length - 2 && co < cds.length) return 'Thêm ' + (cds.length - co) + ' chuyên đề nữa là đủ trọn Tập ' + t + ' lớp ' + k + ' chỉ ' + tien(g.tap) + '.';
   }
-  if (n % 3) return 'Chọn thêm ' + (3 - n % 3) + ' chuyên đề, mỗi 3 chuyên đề chỉ ' + tien(g.ba) + '.';
+  if (n % 3 && n + (3 - n % 3) <= toiDa) return 'Chọn thêm ' + (3 - n % 3) + ' chuyên đề lớp ' + k + ', mỗi 3 chuyên đề chỉ ' + tien(g.ba) + '.';
   return '';
 }
 
 function donHang() {
-  var dong = ['Em chào cô, em muốn đặt sách Chuyên đề ngữ pháp Tiếng Anh 9:'];
+  var dong = ['Em chào cô, em muốn đặt sách Chuyên đề ngữ pháp:'];
   ['hs', 'gv'].forEach(function (b) {
-    if (!gio[b].length) return;
-    var r = tinh(b);
-    dong.push('- ' + tenBan(b) + ': CĐ ' + gio[b].slice().sort(function (x, y) { return x - y; }).join(', ') + ' (' + r.goi.join(' + ') + ') = ' + tien(r.tien));
+    khoiTrongGio(b).forEach(function (k) {
+      var r = tinhKhoi(b, k);
+      dong.push('- Tiếng Anh ' + k + ' · ' + tenBan(b) + ': CĐ ' + cdTrongGio(b, k).join(', ') + ' (' + r.goi.join(' + ') + ') = ' + tien(r.tien));
+    });
   });
   dong.push('Tổng: ' + tien(tinh('hs').tien + tinh('gv').tien));
   return dong.join('\n');
 }
 
-function veTatCa() { veUuDai(); veSach(); veCd(); veGio(); }
+function veTatCa() { veKe(); veHero(); veUuDai(); veSach(); veCd(); veGio(); }
+function doiKhoi(k) { if (!KHOI[k] || k === khoi) return; khoi = k; veTatCa(); }
+window.addEventListener('hashchange', function () { var m = /lop(\d+)/.exec(location.hash); if (m) doiKhoi(+m[1]); });
 
 // Đọc thử
-var lat = { tap: 1, i: 0 };
-function moLat(t) { lat.tap = t; lat.i = 0; document.getElementById('latTen').textContent = 'Đọc thử · Tiếng Anh 9 · Tập ' + t; document.getElementById('lat').classList.add('mo'); veLat(); }
+var lat = { k: 9, tap: 1, i: 0 };
+function soDoc() { return KHOI[lat.k].tap[lat.tap - 1].doc; }
+function moLat(t) { lat.k = khoi; lat.tap = t; lat.i = 0; document.getElementById('latTen').textContent = 'Đọc thử · Tiếng Anh ' + khoi + ' · Tập ' + t; document.getElementById('lat').classList.add('mo'); veLat(); }
 function buocLat() { return window.innerWidth > 640 ? 2 : 1; }
 function veLat() {
-  var n = DOC_THU[lat.tap], b = buocLat(), html = '';
-  for (var k = lat.i; k < Math.min(lat.i + b, n); k++) html += '<img src="anh/doc-thu/9-' + lat.tap + '/' + (k + 1) + '.jpg" alt="Trang ' + (k + 1) + '">';
+  var n = soDoc(), b = buocLat(), html = '';
+  for (var j = lat.i; j < Math.min(lat.i + b, n); j++) html += '<img src="anh/doc-thu/' + lat.k + '-' + lat.tap + '/' + (j + 1) + '.jpg" alt="Trang ' + (j + 1) + '">';
   document.getElementById('latTrang').innerHTML = html;
   var cuoi = Math.min(lat.i + b, n);
   document.getElementById('latSo').textContent = lat.i === 0 ? 'Bìa' : 'Trang ' + (lat.i + 1) + (cuoi > lat.i + 1 ? '–' + cuoi : '') + ' / ' + n;
@@ -447,15 +551,15 @@ function veLat() {
   document.getElementById('latSau').disabled = cuoi >= n;
   document.getElementById('latHet').classList.toggle('hien', cuoi >= n);
 }
-function latSang(d) { var b = buocLat(), n = DOC_THU[lat.tap]; lat.i = Math.max(0, Math.min(lat.i + d * b, Math.floor((n - 1) / b) * b)); veLat(); }
+function latSang(d) { var b = buocLat(), n = soDoc(); lat.i = Math.max(0, Math.min(lat.i + d * b, Math.floor((n - 1) / b) * b)); veLat(); }
 
 document.addEventListener('click', function (e) {
   var el = e.target.closest('[data-them],[data-bo],[data-docthu],[data-ban]');
   if (!el) return;
   if (el.dataset.ban) { ban = el.dataset.ban; document.querySelectorAll('[data-ban]').forEach(function (x) { x.classList.toggle('on', x === el); }); veTatCa(); return; }
   if (el.dataset.docthu) { moLat(+el.dataset.docthu); return; }
-  if (el.dataset.them) { themCd(ban, el.dataset.them.split(',').map(Number)); return; }
-  if (el.dataset.bo) { boCd(el.dataset.boBan || ban, +el.dataset.bo); }
+  if (el.dataset.them) { themCd(ban, khoi, el.dataset.them.split(',').map(Number)); return; }
+  if (el.dataset.bo) { boMa(el.dataset.boBan || ban, el.dataset.bo); }
 });
 function moGio() { document.getElementById('ngan').classList.add('mo'); document.getElementById('man').classList.add('mo'); veGio(); }
 function dongGio() { document.getElementById('ngan').classList.remove('mo'); document.getElementById('man').classList.remove('mo'); veGio(); }
@@ -473,7 +577,7 @@ document.getElementById('tongGio').addEventListener('click', function (e) {
 document.getElementById('dongLat').onclick = function () { document.getElementById('lat').classList.remove('mo'); };
 document.getElementById('latTruoc').onclick = function () { latSang(-1); };
 document.getElementById('latSau').onclick = function () { latSang(1); };
-document.getElementById('latMua').onclick = function () { document.getElementById('lat').classList.remove('mo'); themCd(ban, cdCuaTap(lat.tap)); moGio(); };
+document.getElementById('latMua').onclick = function () { document.getElementById('lat').classList.remove('mo'); themCd(ban, lat.k, KHOI[lat.k].tap[lat.tap - 1].cds); moGio(); };
 document.addEventListener('keydown', function (e) {
   if (!document.getElementById('lat').classList.contains('mo')) { if (e.key === 'Escape') dongGio(); return; }
   if (e.key === 'ArrowRight') latSang(1); else if (e.key === 'ArrowLeft') latSang(-1); else if (e.key === 'Escape') document.getElementById('lat').classList.remove('mo');
