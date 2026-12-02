@@ -24,9 +24,6 @@ header .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
 .ma-tl input::placeholder{text-transform:none;color:#A09C8C}
 .ma-tl button{border:0;background:var(--xanh);color:#fff;font-weight:700;padding:0 16px;font-size:14px;cursor:pointer}
 .ma-tl:focus-within form{border-color:var(--cam)}
-.ma-tl .docx{font-size:12px;color:var(--phu);padding-left:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ma-tl .docx a{color:var(--cam-dam);font-weight:700;text-decoration:none}
-.ma-tl .docx a:hover{text-decoration:underline}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;min-width:0}
 .brand img{width:44px;height:44px}
 .brand b{display:block;font-family:"Baloo 2";font-size:19px;color:var(--xanh-dam);line-height:1.1}
@@ -208,7 +205,6 @@ footer p{margin:4px 0}
   <a class="brand" href="#top"><img src="anh/logo.png" alt="Logo Ms. Minh Thư"><span><b>Nhà sách Grow with English</b><small>Tiếng Anh Ms. Minh Thư</small></span></a>
   <div class="ma-tl">
     <form id="formMa" autocomplete="off"><input id="oMa" maxlength="30" placeholder="Nhập mã tài liệu" aria-label="Mã tài liệu"><button type="submit">Xem</button></form>
-    <div class="docx">Tải file Word (.docx): <a id="linkDocx" href="#" target="_blank" rel="noopener"></a></div>
   </div>
   <button class="gio-btn" id="moGio" aria-label="Mở giỏ sách"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="chu">Giỏ sách</span><span class="so" id="soGio">0</span></button>
 </div></header>
@@ -299,9 +295,6 @@ footer p{margin:4px 0}
 var ZALO = '0966101957';
 // Ô "Nhập mã tài liệu": mở kho xem online đúng tài liệu có mã đó trong tên file (chỉ xem, không tải).
 var KHO_XEM = 'https://tailieu.msminhthu.com/';
-// Giá file Word (.docx) từng tài liệu: cột D "Giá file Word" trong Google Sheet "Tài liệu theo mã"
-// (cùng bảng với ô nhận tài liệu ở msminhthu.com). Đây là link Web app Apps Script của bảng đó. Để trống = "giá cập nhật sau".
-var SHEET_GIA = 'https://script.google.com/macros/s/AKfycby50JA_yWavxaQdaUWRtMZib2xlaE5p3fKk7qJRFM7h7TK_v8IgozM5CUx4eDFvZB9ryQ/exec';
 // Giá gợi ý, cô sửa ở đây. le = 1 chuyên đề, ba = 3 chuyên đề bất kỳ, tap = trọn 1 tập (6 chuyên đề), nam = cả năm (12 chuyên đề)
 var GIA = { hs: { le: 25000, ba: 59000, tap: 89000, nam: 159000 }, gv: { le: 39000, ba: 99000, tap: 149000, nam: 249000 } };
 var CD = [
@@ -498,47 +491,6 @@ document.getElementById('formMa').addEventListener('submit', function (e) {
   var ma = layMa(), o = document.getElementById('oMa');
   if (!ma) { o.focus(); o.placeholder = 'Em nhập mã in trên tài liệu'; return; }
   window.open(KHO_XEM + '?ma=' + encodeURIComponent(ma), '_blank', 'noopener');
-});
-// Giá file Word: hỏi từng mã qua Apps Script của Google Sheet "Tài liệu theo mã" (cột D = Giá file Word).
-// Mỗi lần chỉ nhận về tên + giá của đúng mã đó, không lộ cả danh sách hay link Drive.
-var giaDaHoi = {};   // MÃ -> {ten, gia} | null (không có mã) | 'dang' (đang hỏi)
-function soTien(s) {
-  s = String(s || '').toLowerCase().replace(/\s/g, '');
-  var k = /k$/.test(s), n = parseFloat(s.replace(/[^\d,]/g, '').replace(',', '.')) || 0;
-  return Math.round(k ? n * 1000 : n);
-}
-function maGoc(ma) { return ma.toLowerCase().replace(/[^a-z0-9]/g, ''); }
-var linkDocx = document.getElementById('linkDocx');
-linkDocx.href = 'https://zalo.me/' + ZALO;
-var henHoi;
-function hoiGia(ma) {
-  if (!SHEET_GIA || giaDaHoi[ma] !== undefined) return;
-  giaDaHoi[ma] = 'dang';
-  fetch(SHEET_GIA + '?gia=1&ma=' + encodeURIComponent(maGoc(ma)))
-    .then(function (r) { return r.json(); })
-    .then(function (d) { giaDaHoi[ma] = d && 't' in d ? { ten: d.t || '', gia: soTien(d.g) } : null; })
-    .catch(function () { delete giaDaHoi[ma]; })
-    .then(veGiaDocx);
-}
-function veGiaDocx() {
-  var ma = layMa(), muc = giaDaHoi[ma];
-  if (!ma || !SHEET_GIA) linkDocx.textContent = SHEET_GIA ? 'nhập mã để xem giá' : 'giá cập nhật sau';
-  else if (muc === undefined || muc === 'dang') linkDocx.textContent = 'đang xem giá…';
-  else if (muc === null) linkDocx.textContent = 'chưa có mã ' + ma;
-  else linkDocx.textContent = muc.gia ? tien(muc.gia) : 'giá cập nhật sau';
-  linkDocx.title = muc && muc.ten ? muc.ten + ' – nhắn Zalo cô để mua file Word' : 'Nhắn Zalo cô để mua file Word';
-}
-document.getElementById('oMa').addEventListener('input', function () {
-  veGiaDocx();
-  clearTimeout(henHoi);
-  var ma = layMa();
-  if (ma.length >= 3) henHoi = setTimeout(function () { hoiGia(ma); }, 500);
-});
-veGiaDocx();
-linkDocx.addEventListener('click', function () {
-  var ma = layMa(), muc = giaDaHoi[ma]; if (!muc || muc === 'dang') muc = null;
-  var txt = 'Em muốn mua file Word (.docx)' + (ma ? ' tài liệu mã ' + ma : '') + (muc && muc.ten ? ' – ' + muc.ten : '') + (muc && muc.gia ? ', giá ' + tien(muc.gia) : '') + '.';
-  if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function () {});
 });
 
 veTatCa();
