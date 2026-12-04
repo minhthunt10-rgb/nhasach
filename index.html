@@ -162,6 +162,12 @@ footer p{margin:4px 0}
 .tong .dong.lon b{font-family:"Baloo 2";font-size:26px;color:var(--cam-dam)}
 .tong .nut{width:100%}
 .tong p{font-size:12px;color:var(--phu);margin:8px 0 0;text-align:center}
+.the-hs{background:var(--cam-nhat);border:1px dashed var(--cam);border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:14px;color:var(--chu)}
+.the-hs label{display:flex;gap:8px;align-items:flex-start;font-weight:600;cursor:pointer}
+.the-hs input[type=checkbox]{margin-top:4px;accent-color:var(--cam);width:17px;height:17px;flex:none}
+.the-hs input[type=text]{width:100%;margin-top:8px;padding:8px 10px;border:1px solid var(--vien);border-radius:8px;font:inherit}
+.the-hs small{display:block;color:var(--phu);font-weight:400;margin-top:4px}
+.ud-hs{text-align:center;font-size:15px;font-weight:600;color:var(--cam-dam);background:var(--cam-nhat);border-radius:12px;padding:8px 12px;margin:0 0 8px}
 /* đọc thử */
 .lat{position:fixed;inset:0;z-index:50;background:rgba(20,30,15,.82);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
 .lat.mo{display:flex}
@@ -229,6 +235,7 @@ footer p{margin:4px 0}
   </div>
 
   <div class="uudai" id="uudai"></div>
+  <p class="ud-hs">Có thẻ HS: giảm thêm 30% trên tổng đơn (đánh dấu trong giỏ sách)</p>
 
   <section id="sach">
     <div class="tieude">
@@ -358,6 +365,13 @@ var KHOI = {
     tap: [{ cds: [1, 2, 3, 4, 5], trang: 90, doc: 8 }, { cds: [6, 7, 8, 9, 10], trang: 88, doc: 8 }] }
 };
 var DS_KHOI = [6, 7, 8, 9, 10, 11, 12];
+
+// Giảm thêm cho người có thẻ HS (tính trên tổng đơn sau khi đã áp gói)
+var GIAM_THE_HS = 0.30;
+var theHS = { co: false, ma: '' };
+try { var th = JSON.parse(localStorage.getItem('gwe-nhasach-thehs') || 'null'); if (th) theHS = th; } catch (e) {}
+function luuThe() { try { localStorage.setItem('gwe-nhasach-thehs', JSON.stringify(theHS)); } catch (e) {} }
+function giamThe(t) { return theHS.co ? Math.round(t * GIAM_THE_HS / 1000) * 1000 : 0; }
 
 var ban = 'hs';
 var khoi = 9;
@@ -495,14 +509,18 @@ function veGio() {
     });
   });
   document.getElementById('dsGio').innerHTML = html || '<div class="trong-gio">Giỏ sách đang trống.<br>Em chọn một tập hoặc vài chuyên đề nhé!</div>';
+  var giam = giamThe(tong);
   document.getElementById('tongGio').innerHTML = so ?
+    '<div class="the-hs"><label><input type="checkbox" id="coThe"' + (theHS.co ? ' checked' : '') + '><span>Em có thẻ HS, giảm thêm 30%<small>Gửi kèm ảnh thẻ khi nhắn Zalo để cô xác nhận.</small></span></label>' +
+    (theHS.co ? '<input type="text" id="maThe" maxlength="60" placeholder="Họ tên và số thẻ HS" value="' + theHS.ma.replace(/"/g, '') + '">' : '') + '</div>' +
     '<div class="dong"><span>Tính lẻ từng chuyên đề</span><span>' + tien(goc) + '</span></div>' +
     '<div class="dong"><span>Tiết kiệm nhờ gói</span><span>−' + tien(goc - tong) + '</span></div>' +
-    '<div class="dong lon"><span>Tổng</span><b>' + tien(tong) + '</b></div>' +
+    (giam ? '<div class="dong"><span>Giảm 30% thẻ HS</span><span>−' + tien(giam) + '</span></div>' : '') +
+    '<div class="dong lon"><span>Tổng</span><b>' + tien(tong - giam) + '</b></div>' +
     '<button class="nut chinh" id="datMua">Đặt mua qua Zalo</button><p>Bấm nút, đơn được chép sẵn. Em dán vào tin nhắn Zalo gửi cô, cô gửi mã QR chuyển khoản.</p>' : '';
   document.getElementById('soGio').textContent = so;
   document.getElementById('thanhSo').textContent = so + ' chuyên đề';
-  document.getElementById('thanhTien').textContent = tien(tong);
+  document.getElementById('thanhTien').textContent = tien(tong - giam);
   document.getElementById('thanh').classList.toggle('hien', so > 0 && !document.getElementById('ngan').classList.contains('mo'));
 }
 
@@ -528,7 +546,9 @@ function donHang() {
       dong.push('- Tiếng Anh ' + k + ' · ' + tenBan(b) + ': CĐ ' + cdTrongGio(b, k).join(', ') + ' (' + r.goi.join(' + ') + ') = ' + tien(r.tien));
     });
   });
-  dong.push('Tổng: ' + tien(tinh('hs').tien + tinh('gv').tien));
+  var tong = tinh('hs').tien + tinh('gv').tien, giam = giamThe(tong);
+  if (giam) { dong.push('Tạm tính: ' + tien(tong)); dong.push('Giảm 30% thẻ HS (' + (theHS.ma || 'em gửi ảnh thẻ') + '): −' + tien(giam)); }
+  dong.push('Tổng: ' + tien(tong - giam));
   return dong.join('\n');
 }
 
@@ -567,8 +587,15 @@ document.getElementById('moGio').onclick = moGio;
 document.getElementById('thanhMo').onclick = moGio;
 document.getElementById('dongGio').onclick = dongGio;
 document.getElementById('man').onclick = dongGio;
+document.getElementById('tongGio').addEventListener('change', function (e) {
+  if (e.target.id === 'coThe') { theHS.co = e.target.checked; luuThe(); veGio(); if (theHS.co) { var o = document.getElementById('maThe'); if (o) o.focus(); } }
+});
+document.getElementById('tongGio').addEventListener('input', function (e) {
+  if (e.target.id === 'maThe') { theHS.ma = e.target.value.trim(); luuThe(); }
+});
 document.getElementById('tongGio').addEventListener('click', function (e) {
   if (e.target.id !== 'datMua') return;
+  if (theHS.co && !theHS.ma) { var o = document.getElementById('maThe'); o.placeholder = 'Em ghi họ tên và số thẻ HS nhé'; o.focus(); return; }
   var txt = donHang();
   function mo() { window.open('https://zalo.me/' + ZALO, '_blank'); }
   if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { e.target.textContent = '✓ Đã chép đơn, đang mở Zalo…'; mo(); }, function () { prompt('Em chép đơn này gửi cô qua Zalo:', txt); mo(); });
