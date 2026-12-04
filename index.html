@@ -167,6 +167,12 @@ footer p{margin:4px 0}
 .the-hs input[type=checkbox]{margin-top:4px;accent-color:var(--cam);width:17px;height:17px;flex:none}
 .the-hs input[type=text]{width:100%;margin-top:8px;padding:8px 10px;border:1px solid var(--vien);border-radius:8px;font:inherit}
 .the-hs small{display:block;color:var(--phu);font-weight:400;margin-top:4px}
+.gia-the{display:flex;align-items:center;gap:6px;margin:-6px 0 12px;font-size:14px;color:var(--xanh-dam);font-weight:600}
+.gia-the b{font-family:"Baloo 2";font-size:19px;color:var(--xanh-dam)}
+.gia-the i{font-style:normal;background:#E3F0DA;border-radius:6px;padding:1px 7px;font-size:12.5px}
+.ud i{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--xanh-dam);margin-top:2px}
+.ud.noi i{color:#CFE8BE}
+.cd .duoi .gt{font-size:12.5px;color:var(--xanh-dam);font-weight:600}
 .ud-hs{text-align:center;font-size:15px;font-weight:600;color:var(--cam-dam);background:var(--cam-nhat);border-radius:12px;padding:8px 12px;margin:0 0 8px}
 /* đọc thử */
 .lat{position:fixed;inset:0;z-index:50;background:rgba(20,30,15,.82);display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
@@ -372,6 +378,8 @@ var theHS = { co: false, ma: '' };
 try { var th = JSON.parse(localStorage.getItem('gwe-nhasach-thehs') || 'null'); if (th) theHS = th; } catch (e) {}
 function luuThe() { try { localStorage.setItem('gwe-nhasach-thehs', JSON.stringify(theHS)); } catch (e) {} }
 function giamThe(t) { return theHS.co ? Math.round(t * GIAM_THE_HS / 1000) * 1000 : 0; }
+function giaThe(t) { return t - Math.round(t * GIAM_THE_HS / 1000) * 1000; }
+function dongThe(t) { return '<div class="gia-the"><i>Thẻ HS</i><b>' + tien(giaThe(t)) + '</b><span>(−30%)</span></div>'; }
 
 var ban = 'hs';
 var khoi = 9;
@@ -453,10 +461,10 @@ function veHero() {
 function veUuDai() {
   var g = GIA[ban], n = KHOI[khoi].tap[0].cds.length;
   document.getElementById('uudai').innerHTML =
-    '<div class="ud"><b>' + tien(g.le) + '</b><span>1 chuyên đề</span></div>' +
-    '<div class="ud"><b>' + tien(g.ba) + '</b><span>3 chuyên đề bất kỳ</span></div>' +
-    '<div class="ud"><b>' + tien(g.tap) + '</b><span>Trọn 1 tập (' + n + ' chuyên đề)</span></div>' +
-    '<div class="ud noi"><b>' + tien(g.nam) + '</b><span>Trọn bộ cả năm, tiết kiệm nhất</span></div>';
+    '<div class="ud"><b>' + tien(g.le) + '</b><span>1 chuyên đề</span><i>Thẻ HS: ' + tien(giaThe(g.le)) + '</i></div>' +
+    '<div class="ud"><b>' + tien(g.ba) + '</b><span>3 chuyên đề bất kỳ</span><i>Thẻ HS: ' + tien(giaThe(g.ba)) + '</i></div>' +
+    '<div class="ud"><b>' + tien(g.tap) + '</b><span>Trọn 1 tập (' + n + ' chuyên đề)</span><i>Thẻ HS: ' + tien(giaThe(g.tap)) + '</i></div>' +
+    '<div class="ud noi"><b>' + tien(g.nam) + '</b><span>Trọn bộ cả năm, tiết kiệm nhất</span><i>Thẻ HS: ' + tien(giaThe(g.nam)) + '</i></div>';
 }
 
 function veSach() {
@@ -467,7 +475,7 @@ function veSach() {
       '<button class="nut chinh' + (du ? ' da' : '') + '" data-them="' + cds.join(',') + '">' + (du ? '✓ Đã trong giỏ' : 'Bỏ vào giỏ') + '</button>';
     return '<article class="the' + (sap ? ' sap' : '') + '"><div class="anh">' + (tem ? '<span class="tem' + (id === 'nam' ? ' xanh' : '') + '">' + tem + '</span>' : '') + anh + '</div>' +
       '<div class="noi-dung"><h3>' + ten + '</h3><div class="mo">' + mo + '</div><ul>' + ds + '</ul>' +
-      (sap ? '<div class="gia"><b>' + tien(gia) + '</b></div>' : '<div class="gia"><b>' + tien(gia) + '</b><s>' + tien(goc) + '</s><span class="giam">−' + Math.round((1 - gia / goc) * 100) + '%</span></div>') +
+      (sap ? '<div class="gia"><b>' + tien(gia) + '</b></div>' : '<div class="gia"><b>' + tien(gia) + '</b><s>' + tien(goc) + '</s><span class="giam">−' + Math.round((1 - gia / goc) * 100) + '%</span></div>') + (sap ? '' : dongThe(gia)) +
       '<div class="hang">' + (docthu ? '<button class="nut phu" data-docthu="' + docthu + '">Đọc thử</button>' : '<a class="nut phu" href="#le">Xem từng CĐ</a>') + nut + '</div></div></article>';
   }
   function dsCd(cds) {
@@ -491,7 +499,7 @@ function veCd() {
   document.getElementById('luoiCd').innerHTML = dsCoSan(khoi).map(function (c) {
     var x = K.cd[c - 1], co = gio[ban].indexOf(ma(khoi, c)) >= 0, t2 = soTapCua(khoi, c) === 2;
     return '<article class="cd"><div class="bia' + (t2 ? ' t2' : '') + '"><span class="so">' + c + '</span><small>CHUYÊN ĐỀ ' + c + '</small><b>' + x[0] + '</b></div>' +
-      '<div class="duoi"><span>Tiếng Anh ' + khoi + ' · Unit ' + c + ': ' + x[1] + '</span><div class="gl"><b>' + tien(g.le) + '</b>' +
+      '<div class="duoi"><span>Tiếng Anh ' + khoi + ' · Unit ' + c + ': ' + x[1] + '</span><span class="gt">Thẻ HS: ' + tien(giaThe(g.le)) + '</span><div class="gl"><b>' + tien(g.le) + '</b>' +
       '<button class="them' + (co ? ' da' : '') + '" data-' + (co ? 'bo' : 'them') + '="' + (co ? ma(khoi, c) : c) + '">' + (co ? '✓ Đã chọn' : '+ Chọn') + '</button></div></div></article>';
   }).join('');
 }
