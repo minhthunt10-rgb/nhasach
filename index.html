@@ -233,7 +233,7 @@ footer p{margin:4px 0}
       <ul class="dau">
         <li id="heroDau1"></li>
         <li>Mỗi mục lý thuyết có 20 câu luyện tập, cuối chương có bài test 50 câu</li>
-        <li>Bản giáo viên có đáp án và dịch nghĩa từng câu</li>
+        <li>Bản đáp án: đáp án màu đỏ và dịch nghĩa từng câu</li>
       </ul>
       <div class="nuts"><a class="nut chinh" href="#sach">Xem sách và giá</a><span id="heroDoc"></span></div>
     </div>
@@ -246,7 +246,7 @@ footer p{margin:4px 0}
   <section id="sach">
     <div class="tieude">
       <div><h2>Chọn sách</h2><p>Mua theo tập hoặc cả năm để được giá tốt nhất.</p></div>
-      <div class="ban" role="group" aria-label="Chọn bản"><button data-ban="hs" class="on">Bản Học sinh</button><button data-ban="gv">Bản Giáo viên (có đáp án)</button></div>
+      <div class="ban" role="group" aria-label="Chọn bản"><button data-ban="hs" class="on">Bản Học sinh</button><button data-ban="gv">Bản đáp án</button></div>
     </div>
     <div class="luoi" id="luoiSach"></div>
     <p class="ke-ghi" id="keGhi"></p>
@@ -273,7 +273,7 @@ footer p{margin:4px 0}
   <section id="hoi-dap">
     <div class="tieude"><div><h2>Câu hỏi thường gặp</h2></div></div>
     <details><summary>Em nhận sách bằng cách nào?</summary><p>Sau khi cô xác nhận chuyển khoản, sách được gửi dạng file PDF qua email hoặc Zalo của em. Em mở được trên điện thoại, máy tính bảng, máy tính, hoặc in ra để làm.</p></details>
-    <details><summary>Bản Học sinh và bản Giáo viên khác nhau thế nào?</summary><p>Bản Học sinh để trống chỗ làm bài. Bản Giáo viên có đáp án màu đỏ và dịch nghĩa từng câu, dành cho thầy cô, gia sư hoặc phụ huynh muốn kèm con.</p></details>
+    <details><summary>Bản Học sinh và Bản đáp án khác nhau thế nào?</summary><p>Bản Học sinh để trống chỗ làm bài. Bản đáp án có đáp án màu đỏ và dịch nghĩa từng câu, dành cho thầy cô, gia sư hoặc phụ huynh muốn kèm con.</p></details>
     <details><summary>Sách có theo đúng chương trình trên lớp không?</summary><p id="hoiUnit"></p></details>
     <details><summary>Nếu file bị lỗi hoặc gửi nhầm thì sao?</summary><p>Em nhắn Zalo cho cô trong vòng 7 ngày, cô gửi lại file đúng hoặc hoàn tiền nếu không khắc phục được.</p></details>
   </section>
@@ -392,7 +392,7 @@ try {
 } catch (e) {}
 
 function tien(n) { return n.toLocaleString('vi-VN') + 'đ'; }
-function tenBan(b) { return b === 'gv' ? 'Bản Giáo viên' : 'Bản Học sinh'; }
+function tenBan(b) { return b === 'gv' ? 'Bản đáp án' : 'Bản Học sinh'; }
 function luuGio() { try { localStorage.setItem('gwe-nhasach-gio', JSON.stringify(gio)); } catch (e) {} }
 function ma(k, c) { return k + '-' + c; }
 function tach(x) { var p = x.split('-'); return { k: +p[0], c: +p[1] }; }
